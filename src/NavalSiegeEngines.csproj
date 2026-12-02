@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <GameDir>D:\SteamLibrary\steamapps\common\Mount &amp; Blade II Bannerlord</GameDir>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(GameDir)\bin\Win64_Shipping_Client\TaleWorlds.*.dll" Exclude="$(GameDir)\bin\Win64_Shipping_Client\TaleWorlds.Native.dll" Private="false" />
+    <Reference Include="$(GameDir)\Modules\NavalDLC\bin\Win64_Shipping_Client\NavalDLC.dll" Private="false" />
+    <!-- Optional at runtime: only McmSettings uses it, and only when MCM is loaded. Not shipped with the mod. -->
+    <Reference Include="D:\SteamLibrary\steamapps\workshop\content\261550\2859238197\bin\Win64_Shipping_Client\MCMv5.dll" Private="false" />
+  </ItemGroup>
+</Project>

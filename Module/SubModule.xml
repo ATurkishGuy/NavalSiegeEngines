@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Module>
+  <Name value="Naval Siege Engines"/>
+  <Id value="NavalSiegeEngines"/>
+  <Version value="v1.0.0"/>
+  <DefaultModule value="false"/>
+  <ModuleCategory value="Singleplayer"/>
+  <ModuleType value="Community"/>
+  <DependedModules>
+    <DependedModule Id="Native" DependentVersion="v1.5.7" Optional="false"/>
+    <DependedModule Id="NavalDLC" Optional="false"/>
+    <!-- Optional: settings appear under Mod Options when MCM is installed; otherwise Configs\NavalSiegeEngines.txt is used. -->
+    <DependedModule Id="Bannerlord.MBOptionScreen" Optional="true"/>
+  </DependedModules>
+  <SubModules>
+    <SubModule>
+      <Name value="NavalSiegeEngines"/>
+      <DLLName value="NavalSiegeEngines.dll"/>
+      <SubModuleClassType value="NavalSiegeEngines.SubModule"/>
+      <Tags/>
+    </SubModule>
+  </SubModules>
+</Module>
