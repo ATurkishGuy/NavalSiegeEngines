@@ -58,6 +58,18 @@ namespace NavalSiegeEngines
 
         [System.Runtime.InteropServices.DllImport("user32.dll")]
         private static extern short GetAsyncKeyState(int key);
+        // Game window has focus (GameFocused() does not exist before v1.5).
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        private static extern IntPtr GetForegroundWindow();
+
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        private static extern uint GetWindowThreadProcessId(IntPtr window, out uint processId);
+
+        private static bool GameFocused()
+        {
+            GetWindowThreadProcessId(GetForegroundWindow(), out uint pid);
+            return pid == (uint)System.Diagnostics.Process.GetCurrentProcess().Id;
+        }
 
         protected override void OnApplicationTick(float dt)
         {
@@ -67,7 +79,7 @@ namespace NavalSiegeEngines
                 bool down = (GetAsyncKeyState(0x79) & 0x8000) != 0 && (GetAsyncKeyState(0x11) & 0x8000) != 0; // F10 + Ctrl
                 bool pressed = down && !_hotkeyDown;
                 _hotkeyDown = down;
-                if (pressed && TaleWorlds.ScreenSystem.ScreenManager.IsWindowFocused && Mission.Current == null &&
+                if (pressed && GameFocused() && Mission.Current == null &&
                     GameStateManager.Current?.ActiveState is TaleWorlds.CampaignSystem.GameState.MapState)
                     SettingsScreen.Open();
             }
